@@ -1,0 +1,127 @@
+{% extends "base.html" %} {% block title %}Admin Dashboard - Pusat Kontrol{%
+endblock %} {% block content %}
+<style>
+  /* Matikan efek hover agar tidak gerak-gerak */
+  .service-item:hover {
+    transform: none !important;
+  }
+  .admin-card {
+    text-align: center;
+    padding: 40px 20px;
+    transition: 0.3s;
+    height: 100%;
+    cursor: pointer;
+    border: 1px solid #eee;
+  }
+  .admin-card:hover {
+    border-color: #4b8ef1;
+    box-shadow: 0 0 20px rgba(75, 142, 241, 0.1);
+  }
+  .icon-box {
+    width: 80px;
+    height: 80px;
+    background: #f4f9ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: #4b8ef1;
+    font-size: 32px;
+  }
+</style>
+
+<div
+  id="admin-dashboard"
+  class="services section"
+  style="padding-top: 150px; padding-bottom: 50px"
+>
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-12 text-center">
+        <div class="section-heading">
+          <h4>Admin <em>Dashboard</em></h4>
+          <img
+            src="{{ url_for('static', filename='assets/images/heading-line-dec.png') }}"
+            alt=""
+          />
+          <p>
+            Halo, <strong>{{ user.username }}</strong>. Silakan pilih menu
+            pengelolaan di bawah ini.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div
+          class="service-item admin-card"
+          onclick="window.location.href='{{ url_for('products') }}'"
+        >
+          <div class="icon-box">
+            <i class="fa fa-box-open"></i>
+          </div>
+          <h4>Kelola Produk</h4>
+          <p>Tambah, edit, atau hapus produk yang tampil di etalase toko.</p>
+          <div class="mt-3">
+            <a
+              href="{{ url_for('products') }}"
+              class="btn btn-sm btn-outline-primary rounded-pill px-4"
+              >Buka Menu</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div
+          class="service-item admin-card"
+          onclick="window.location.href='{{ url_for('orders') }}'"
+        >
+          <div class="icon-box">
+            <i class="fa fa-shopping-cart"></i>
+          </div>
+          <h4>Data Pesanan</h4>
+          <p>Cek pesanan masuk, status pembayaran, dan pengiriman barang.</p>
+          <div class="mt-3">
+            <a
+              href="{{ url_for('orders') }}"
+              class="btn btn-sm btn-outline-primary rounded-pill px-4"
+              >Buka Menu</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div
+          class="service-item admin-card"
+          onclick="window.location.href='{{ url_for('customers') }}'"
+        >
+          <div class="icon-box">
+            <i class="fa fa-users"></i>
+          </div>
+          <h4>Data Pelanggan</h4>
+          <p>
+            Lihat daftar pengguna yang terdaftar dan riwayat aktivitas mereka.
+          </p>
+          <div class="mt-3">
+            <a
+              href="{{ url_for('customers') }}"
+              class="btn btn-sm btn-outline-primary rounded-pill px-4"
+              >Buka Menu</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="{{ url_for('logout') }}" class="btn btn-danger">
+        <i class="fa fa-sign-out-alt"></i> Logout Administrator
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,212 @@
+{% extends "base.html" %} {% block title %}Login - Chain App Dev Administrator{%
+endblock %} {% block content %}
+
+<style>
+  .login-container {
+    padding-top: 160px; /* Jarak dari atas agar tidak tertutup navbar */
+    padding-bottom: 100px;
+    background-image: url("{{ url_for('static', filename='assets/images/services-left-dec.png') }}");
+    background-repeat: no-repeat;
+    background-position: left center;
+    min-height: 80vh;
+  }
+
+  /* Kustomisasi input agar sesuai tema rounded template */
+  .login-form .form-control {
+    border-radius: 25px;
+    padding: 12px 20px;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+    height: auto;
+  }
+
+  .login-form .form-control:focus {
+    box-shadow: none;
+    border-color: #4b8ef1;
+  }
+
+  /* Style untuk pilihan Radio Button (PIN vs Email) */
+  .auth-option label {
+    display: block;
+    cursor: pointer;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.3s;
+    font-weight: 500;
+    color: #7a7a7a;
+  }
+
+  .auth-option input[type="radio"]:checked + label {
+    border-color: #4b8ef1;
+    background: linear-gradient(
+      105deg,
+      rgba(0, 10, 255, 0.05) 0%,
+      rgba(255, 0, 166, 0.05) 100%
+    );
+    color: #4b8ef1;
+    font-weight: bold;
+  }
+
+  .auth-option input[type="radio"] {
+    display: none;
+  }
+
+  /* Tombol Login Gradient mengikuti gaya template */
+  .btn-login {
+    background-image: linear-gradient(
+      to right,
+      #4b8ef1 0%,
+      #29b6f6 51%,
+      #4b8ef1 100%
+    );
+    background-size: 200% auto;
+    border-radius: 25px;
+    color: #fff;
+    font-weight: 500;
+    padding: 12px 30px;
+    border: none;
+    width: 100%;
+    transition: 0.5s;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-login:hover {
+    background-position: right center;
+    color: #fff;
+  }
+</style>
+
+<div class="login-container">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-5 col-md-8 col-sm-12">
+        <div
+          class="service-item wow fadeInDown"
+          data-wow-duration="1s"
+          data-wow-delay="0.5s"
+        >
+          <div class="icon" style="margin-bottom: 20px; text-align: center">
+            <img
+              src="{{ url_for('static', filename='assets/images/service-icon-01.png') }}"
+              alt=""
+              style="max-width: 60px"
+            />
+          </div>
+
+          <div class="text-center mb-4">
+            <h4 style="margin-top: 10px">Admin Login</h4>
+            <p class="mb-4">Masuk ke dashboard pengelolaan.</p>
+          </div>
+
+          {% with messages = get_flashed_messages(with_categories=true) %} {% if
+          messages %} {% for category, message in messages %}
+          <div
+            class="alert alert-{{ category }} text-center"
+            style="border-radius: 15px; font-size: 14px"
+          >
+            {{ message }}
+          </div>
+          {% endfor %} {% endif %} {% endwith %} {% if error %}
+          <div
+            class="alert alert-danger text-center"
+            style="border-radius: 15px; font-size: 14px"
+          >
+            {{ error }}
+          </div>
+          {% endif %}
+
+          <form
+            method="POST"
+            action="{{ url_for('login') }}"
+            class="login-form"
+          >
+            <div class="mb-3">
+              <label class="small fw-bold text-muted ms-3 mb-1">USERNAME</label>
+              <input
+                type="text"
+                name="username"
+                class="form-control"
+                placeholder="Masukkan username..."
+                required
+                autofocus
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="small fw-bold text-muted ms-3 mb-1">PASSWORD</label>
+              <input
+                type="password"
+                name="password"
+                class="form-control"
+                placeholder="Masukkan password..."
+                required
+              />
+            </div>
+
+            <div class="mb-4">
+              <label class="small fw-bold text-muted ms-3 mb-2 d-block"
+                >METODE VERIFIKASI</label
+              >
+              <div class="row g-2">
+                <div class="col-6 auth-option">
+                  <input
+                    type="radio"
+                    name="method"
+                    id="pin"
+                    value="pin"
+                    checked
+                  />
+                  <label for="pin">
+                    <i class="fa fa-th mb-1"></i><br />PIN
+                  </label>
+                </div>
+                <div class="col-6 auth-option">
+                  <input type="radio" name="method" id="email" value="email" />
+                  <label for="email">
+                    <i class="fa fa-envelope mb-1"></i><br />Email
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn-login">Sign In Now</button>
+            </div>
+
+            {% if remaining_attempts %}
+            <div class="text-center mt-3">
+              <span class="badge bg-warning text-dark rounded-pill">
+                Sisa Percobaan: {{ remaining_attempts }}x
+              </span>
+            </div>
+            {% endif %}
+          </form>
+          <div class="text-center mt-4 pt-3 border-top">
+            <span class="text-muted small">Belum punya akun?</span>
+            <a
+              href="{{ url_for('register') }}"
+              class="fw-bold"
+              style="text-decoration: none; color: #4b8ef1"
+            >
+              Daftar Sekarang
+            </a>
+          </div>
+
+          <div class="text-center mt-4">
+            <a
+              href="{{ url_for('home') }}"
+              class="text-muted small"
+              style="text-decoration: none"
+            >
+              <i class="fa fa-arrow-left"></i> Kembali ke Home
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

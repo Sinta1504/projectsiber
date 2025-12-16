@@ -1,0 +1,146 @@
+{% extends "base.html" %} {% block title %}Daftar Akun Baru - Chain App Dev{%
+endblock %} {% block content %}
+<style>
+  .login-container {
+    padding-top: 160px;
+    padding-bottom: 100px;
+    background-image: url("{{ url_for('static', filename='assets/images/services-left-dec.png') }}");
+    background-repeat: no-repeat;
+    background-position: left center;
+    min-height: 80vh;
+  }
+  .form-control {
+    border-radius: 25px;
+    padding: 12px 20px;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+  }
+  .btn-register {
+    background-image: linear-gradient(
+      to right,
+      #4b8ef1 0%,
+      #29b6f6 51%,
+      #4b8ef1 100%
+    );
+    background-size: 200% auto;
+    border-radius: 25px;
+    color: #fff;
+    font-weight: 500;
+    padding: 12px 30px;
+    border: none;
+    width: 100%;
+    transition: 0.5s;
+  }
+  .btn-register:hover {
+    background-position: right center;
+    color: #fff;
+  }
+  /* Matikan efek hover pada box utama */
+  .service-item:hover {
+    transform: none !important;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1) !important;
+  }
+</style>
+
+<div class="login-container">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8">
+        <div class="service-item">
+          <div class="text-center mb-4">
+            <h4>Buat Akun Baru</h4>
+            <p>Bergabunglah untuk mulai berbelanja.</p>
+          </div>
+
+          {% if error %}
+          <div
+            class="alert alert-danger text-center"
+            style="border-radius: 15px"
+          >
+            {{ error }}
+          </div>
+          {% endif %}
+
+          <form method="POST" action="{{ url_for('register') }}">
+            <div class="row">
+              <div class="col-md-6">
+                <label class="small fw-bold text-muted ms-3 mb-1"
+                  >USERNAME</label
+                >
+                <input
+                  type="text"
+                  name="username"
+                  class="form-control"
+                  placeholder="Contoh: andi123"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="small fw-bold text-muted ms-3 mb-1">EMAIL</label>
+                <input
+                  type="email"
+                  name="email"
+                  class="form-control"
+                  placeholder="email@contoh.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="small fw-bold text-muted ms-3 mb-1">PASSWORD</label>
+              <input
+                type="password"
+                name="password"
+                class="form-control"
+                placeholder="Buat password..."
+                required
+              />
+            </div>
+
+            <div class="mb-4">
+              <label class="small fw-bold text-muted ms-3 mb-1"
+                >BUAT PIN KEAMANAN (6 Digit)</label
+              >
+              <input
+                type="text"
+                name="pin"
+                class="form-control"
+                placeholder="123456"
+                pattern="\d{6}"
+                maxlength="6"
+                required
+                style="
+                  letter-spacing: 5px;
+                  text-align: center;
+                  font-weight: bold;
+                  color: #4b8ef1;
+                "
+              />
+              <small class="text-muted ms-3" style="font-size: 11px"
+                >*Digunakan untuk verifikasi login nanti.</small
+              >
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn-register">
+                Daftar Sekarang
+              </button>
+            </div>
+          </form>
+
+          <div class="text-center mt-4">
+            <span class="text-muted small">Sudah punya akun?</span>
+            <a
+              href="{{ url_for('login') }}"
+              class="fw-bold"
+              style="text-decoration: none; color: #4b8ef1"
+              >Login disini</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

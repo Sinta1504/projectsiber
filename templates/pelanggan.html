@@ -1,0 +1,131 @@
+{% extends "base.html" %} {% block title %}Data Pelanggan - Admin Dashboard{%
+endblock %} {% block content %}
+<style>
+  /* Matikan efek hover template */
+  .service-item:hover {
+    transform: none !important;
+  }
+</style>
+
+<div
+  id="customers"
+  class="services section"
+  style="padding-top: 150px; padding-bottom: 50px"
+>
+  <div class="container">
+    <div class="row align-items-end mb-4">
+      <div class="col-lg-6">
+        <div class="section-heading text-start mb-0">
+          <h4>Data <em>Pengguna</em></h4>
+          <img
+            src="{{ url_for('static', filename='assets/images/heading-line-dec.png') }}"
+            alt=""
+          />
+          <p>Total Pengguna Terdaftar: <strong>{{ users|length }}</strong></p>
+        </div>
+      </div>
+      <div class="col-lg-6 text-end">
+        <a
+          href="{{ url_for('dashboard') }}"
+          class="btn btn-outline-secondary rounded-pill"
+        >
+          <i class="fa fa-arrow-left"></i> Kembali ke Dashboard
+        </a>
+      </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %} {% if
+    messages %} {% for category, message in messages %}
+    <div
+      class="alert alert-{{ category }} text-center mb-4"
+      style="border-radius: 15px"
+    >
+      {{ message }}
+    </div>
+    {% endfor %} {% endif %} {% endwith %}
+
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="service-item p-4">
+          <div class="table-responsive">
+            <table class="table align-middle table-hover">
+              <thead class="table-light">
+                <tr>
+                  <th>ID</th>
+                  <th>Username</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Bergabung</th>
+                  <th class="text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for user in users %}
+                <tr>
+                  <td>#{{ user.id }}</td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <div
+                        class="bg-light rounded-circle p-2 me-2 text-primary"
+                        style="
+                          width: 35px;
+                          height: 35px;
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                        "
+                      >
+                        <i class="fa fa-user"></i>
+                      </div>
+                      <strong>{{ user.username }}</strong>
+                    </div>
+                  </td>
+                  <td>{{ user.email }}</td>
+                  <td>
+                    {% if user.is_admin %}
+                    <span class="badge bg-primary">Admin</span>
+                    {% else %}
+                    <span class="badge bg-success">Member</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-muted small">
+                    {% if user.created_at %} {{
+                    user.created_at.strftime('%d-%m-%Y') }} {% else %} - {%
+                    endif %}
+                  </td>
+                  <td class="text-center">
+                    {% if user.id == session.get('user_id') %}
+                    <span class="text-muted small">Sedang Login</span>
+                    {% else %}
+                    <form
+                      action="{{ url_for('delete_user', user_id=user.id) }}"
+                      method="POST"
+                      onsubmit="return confirm('Yakin ingin menghapus user {{ user.username }}? Data tidak bisa dikembalikan.');"
+                    >
+                      <button
+                        type="submit"
+                        class="btn btn-sm btn-danger rounded-pill px-3"
+                        title="Hapus User"
+                      >
+                        <i class="fa fa-trash"></i> Hapus
+                      </button>
+                    </form>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% else %}
+                <tr>
+                  <td colspan="6" class="text-center py-4">
+                    Belum ada data pengguna.
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

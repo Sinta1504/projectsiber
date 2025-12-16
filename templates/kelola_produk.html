@@ -1,0 +1,91 @@
+{% extends "base.html" %} {% block title %}Kelola Produk - Admin Dashboard{%
+endblock %} {% block content %}
+<style>
+  /* MATIKAN SEMUA EFEK HOVER/ANIMASI */
+  .service-item:hover {
+    transform: none !important;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1) !important;
+  }
+  /* Pastikan tabel tidak ada efek hover */
+  .table > :not(caption) > * > * {
+    background-color: transparent !important;
+  }
+</style>
+
+<div
+  id="products"
+  class="services section"
+  style="padding-top: 150px; padding-bottom: 50px"
+>
+  <div class="container">
+    <div class="row mb-4 align-items-center">
+      <div class="col-md-8">
+        <div class="section-heading mb-0 text-start">
+          <h4>Manajemen <em>Produk</em></h4>
+          <img
+            src="{{ url_for('static', filename='assets/images/heading-line-dec.png') }}"
+            alt=""
+          />
+          <p>Daftar produk yang aktif di etalase toko saat ini.</p>
+        </div>
+      </div>
+      <div class="col-md-4 text-end">
+        <div class="gradient-button">
+          <a href="#"><i class="fa fa-plus"></i> Tambah Produk</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="service-item" style="padding: 30px; overflow-x: auto">
+          <table class="table align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>ID</th>
+                <th>Nama Produk</th>
+                <th>Harga (IDR)</th>
+                <th>Deskripsi</th>
+                <th class="text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for product in products %}
+              <tr>
+                <td><strong>#{{ product.id }}</strong></td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <div class="bg-light rounded p-2 me-2">
+                      <i class="fa fa-box text-primary"></i>
+                    </div>
+                    <span class="fw-bold">{{ product.name }}</span>
+                  </div>
+                </td>
+                <td>
+                  Rp {{ "{:,.0f}".format(product.price).replace(',', '.') }}
+                </td>
+                <td class="text-muted small">{{ product.description }}</td>
+                <td class="text-center">
+                  <button class="btn btn-sm btn-outline-primary me-1">
+                    <i class="fa fa-edit"></i>
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger">
+                    <i class="fa fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="5" class="text-center py-4">
+                  Belum ada data produk.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,157 @@
+{% extends "base.html" %} {% block title %}Profil Saya - Chain App Dev{%
+endblock %} {% block content %}
+<style>
+  .service-item:hover {
+    transform: none !important;
+  }
+
+  .profile-card {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    background: white;
+  }
+  .profile-banner {
+    background: linear-gradient(135deg, #4b8ef1 0%, #29b6f6 100%);
+    padding: 50px 20px;
+    text-align: center;
+    color: white;
+  }
+  .avatar-circle {
+    width: 100px;
+    height: 100px;
+    background: white;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: #4b8ef1;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+  }
+  .user-stat {
+    text-align: center;
+    padding: 15px;
+    border-right: 1px solid #eee;
+  }
+  .user-stat:last-child {
+    border-right: none;
+  }
+  .user-stat h5 {
+    color: #4b8ef1;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  .user-stat span {
+    font-size: 13px;
+    color: #aaa;
+  }
+</style>
+
+<div
+  id="profile"
+  class="services section"
+  style="padding-top: 150px; padding-bottom: 50px"
+>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-4 mb-4">
+        <div class="profile-card">
+          <div class="profile-banner">
+            <div class="avatar-circle">
+              <i class="fa fa-user"></i>
+            </div>
+            <h4>{{ user.username }}</h4>
+            <p class="mb-0 text-white-50">{{ user.email }}</p>
+            <div class="mt-2">
+              <span class="badge bg-warning text-dark">Member Gold</span>
+            </div>
+          </div>
+          <div class="d-flex border-bottom">
+            <div class="user-stat flex-fill">
+              <h5>12</h5>
+              <span>Pesanan</span>
+            </div>
+            <div class="user-stat flex-fill">
+              <h5>0</h5>
+              <span>Voucher</span>
+            </div>
+            <div class="user-stat flex-fill">
+              <h5>50</h5>
+              <span>Poin</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="d-grid gap-2">
+              <button class="btn btn-outline-primary rounded-pill">
+                Edit Profil
+              </button>
+              <a
+                href="{{ url_for('logout') }}"
+                class="btn btn-danger rounded-pill"
+                >Logout</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="service-item p-4">
+          <h5 class="mb-4 fw-bold">
+            <i class="fa fa-history text-primary me-2"></i> Riwayat Pesanan
+            Terakhir
+          </h5>
+
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>ID Pesanan</th>
+                  <th>Tanggal</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#ORD-8821</td>
+                  <td>10 Jan 2025</td>
+                  <td>Rp 250.000</td>
+                  <td><span class="badge bg-success">Selesai</span></td>
+                </tr>
+                <tr>
+                  <td>#ORD-8822</td>
+                  <td>12 Jan 2025</td>
+                  <td>Rp 15.500.000</td>
+                  <td>
+                    <span class="badge bg-warning text-dark">Dikemas</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="text-center mt-3">
+            <a href="#" class="text-decoration-none small"
+              >Lihat Semua Pesanan <i class="fa fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+
+        <div class="service-item p-4 mt-4">
+          <h5 class="mb-3 fw-bold">
+            <i class="fa fa-map-marker-alt text-primary me-2"></i> Alamat
+            Pengiriman
+          </h5>
+          <p class="text-muted mb-0">
+            Jl. Contoh No. 123, Kelurahan Digital, Kecamatan Teknologi<br />
+            Jakarta Selatan, 12345
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

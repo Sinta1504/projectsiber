@@ -1,0 +1,164 @@
+{% extends "base.html" %} {% block title %}Verifikasi Keamanan - Chain App Dev{%
+endblock %} {% block content %}
+
+<style>
+  /* Menggunakan style container yang sama dengan login agar konsisten */
+  .login-container {
+    padding-top: 160px;
+    padding-bottom: 100px;
+    background-image: url("{{ url_for('static', filename='assets/images/services-left-dec.png') }}");
+    background-repeat: no-repeat;
+    background-position: left center;
+    min-height: 80vh;
+  }
+
+  /* Input khusus untuk Kode/PIN: Besar, Tengah, dan Letter Spacing lebar */
+  .pin-input {
+    font-size: 24px;
+    letter-spacing: 8px;
+    text-align: center;
+    border-radius: 25px;
+    padding: 15px;
+    border: 2px solid #eee;
+    font-weight: bold;
+    color: #4b8ef1;
+    transition: all 0.3s;
+  }
+
+  .pin-input:focus {
+    border-color: #4b8ef1;
+    box-shadow: 0 0 10px rgba(75, 142, 241, 0.2);
+    outline: none;
+  }
+
+  /* Tombol Verifikasi */
+  .btn-verify {
+    background-image: linear-gradient(
+      to right,
+      #4b8ef1 0%,
+      #29b6f6 51%,
+      #4b8ef1 100%
+    );
+    background-size: 200% auto;
+    border-radius: 25px;
+    color: #fff;
+    font-weight: 500;
+    padding: 12px 30px;
+    border: none;
+    width: 100%;
+    transition: 0.5s;
+  }
+
+  .btn-verify:hover {
+    background-position: right center;
+    color: #fff;
+  }
+
+  /* Style untuk tombol kirim ulang link */
+  .resend-link {
+    color: #4b8ef1;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .resend-link:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<div class="login-container">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-5 col-md-8 col-sm-12">
+        <div
+          class="service-item wow fadeInDown"
+          data-wow-duration="1s"
+          data-wow-delay="0.5s"
+        >
+          <div class="icon" style="margin-bottom: 20px; text-align: center">
+            <i class="fa fa-shield-alt fa-3x" style="color: #4b8ef1"></i>
+          </div>
+
+          <div class="text-center mb-4">
+            <h4>Verifikasi Identitas</h4>
+            <p class="text-muted">
+              {% if method == 'email' %} Kode OTP telah dikirim ke email
+              Anda.<br />
+              <small class="text-info">{{ user_email }}</small>
+              {% else %} Masukkan PIN Keamanan 6-digit Anda. {% endif %}
+            </p>
+          </div>
+
+          {% with messages = get_flashed_messages(with_categories=true) %} {% if
+          messages %} {% for category, message in messages %}
+          <div
+            class="alert alert-{{ category }} text-center py-2"
+            style="border-radius: 15px; font-size: 13px"
+          >
+            {{ message }}
+          </div>
+          {% endfor %} {% endif %} {% endwith %} {% if error %}
+          <div
+            class="alert alert-danger text-center py-2"
+            style="border-radius: 15px; font-size: 13px"
+          >
+            {{ error }}
+          </div>
+          {% endif %} 
+
+          <form method="POST" action="{{ url_for('verify') }}">
+            <div class="mb-4">
+              <input
+                type="text"
+                name="input_code"
+                class="form-control pin-input"
+                placeholder="------"
+                maxlength="6"
+                pattern="\d*"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                required
+                autofocus
+              />
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn-verify">Verifikasi Masuk</button>
+            </div>
+          </form>
+
+          <div class="text-center mt-4">
+            {% if method == 'email' %}
+            <form
+              action="{{ url_for('resend_otp') }}"
+              method="POST"
+              class="d-inline"
+            >
+              <span class="text-muted small">Belum terima kode?</span>
+              <button type="submit" class="resend-link ms-1">
+                Kirim Ulang
+              </button>
+            </form>
+            <br /><br />
+            {% endif %}
+
+            <a
+              href="{{ url_for('login') }}"
+              class="text-muted small"
+              style="text-decoration: none"
+            >
+              <i class="fa fa-arrow-left"></i> Kembali / Ganti Akun
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

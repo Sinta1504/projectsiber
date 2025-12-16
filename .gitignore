@@ -1,0 +1,99 @@
+############################
+# PYTHON
+############################
+__pycache__/
+*.py[cod]
+*$py.class
+
+############################
+# VIRTUAL ENVIRONMENT
+############################
+venv/
+env/
+ENV/
+.venv/
+.virtualenv/
+pip-wheel-metadata/
+
+############################
+# ENV FILES
+############################
+.env
+.env.*
+!.env.example
+
+############################
+# JUPYTER
+############################
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+############################
+# BUILD / DIST
+############################
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+
+############################
+# PYTHON PACKAGING
+############################
+pip-log.txt
+pip-delete-this-directory.txt
+poetry.lock
+Pipfile.lock
+
+############################
+# LOGS & TEMP
+############################
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+############################
+# TEST / COVERAGE
+############################
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+.tox/
+.nox/
+
+############################
+# IDE / EDITOR
+############################
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+############################
+# OS FILES
+############################
+.DS_Store
+Thumbs.db
+desktop.ini
+
+############################
+# DATABASE
+############################
+*.sqlite3
+*.db
+
+############################
+# CACHE / DOWNLOAD
+############################
+.cache/
+downloads/
+
+############################
+# OPTIONAL
+############################
+*.pdf
+*.zip
+*.tar.gz
